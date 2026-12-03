@@ -28,11 +28,8 @@ return {
       },
     }
 
-    -- markview only partially renders tables under `wrap` (see markview.nvim-markdown.txt), so keep markdown windows unwrapped
-    vim.api.nvim_create_autocmd('FileType', {
-      pattern = { 'markdown', 'quarto', 'rmd' },
-      callback = function() vim.opt_local.wrap = false end,
-    })
+    -- Markdown soft-wraps like every other buffer. Trade-off: markview only partially renders tables under `wrap`
+    -- (see markview.nvim-markdown.txt); `:setlocal nowrap` for a full table render.
     vim.opt.linebreak = true
   end,
 }
